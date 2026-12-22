@@ -1,32 +1,25 @@
-a = "Ali"
-b = 4
-c = 15000
-d = b * c
-if d > 50000:
-    e = d * 10 / 100
-else:
-    e = 0
-f = d - e
-print(a, b, c, d, e, f)
+SCHOLARSHIP_LIMIT = 50000
+SCHOLARSHIP_PERCENT = 10
 
-g = "Sara"
-h = 3
-i = 18000
-j = h * i
-if j > 50000:
-    k = j * 10 / 100
-else:
-    k = 0
-l = j - k
-print(g, h, i, j, k, l)
 
-m = "Omar"
-n = 2
-o = 12000
-p = n * o
-if p > 50000:
-    q = p * 10 / 100
-else:
-    q = 0
-r = p - q
-print(m, n, o, p, q, r)
+def calculate_total_fee(number_of_courses, fee_per_course):
+    return number_of_courses * fee_per_course
+
+
+def calculate_scholarship(total_fee):
+    if total_fee > SCHOLARSHIP_LIMIT:
+        return total_fee * SCHOLARSHIP_PERCENT / 100
+    return 0
+
+
+def display_fee_voucher(student_name, number_of_courses, fee_per_course):
+    total_fee = calculate_total_fee(number_of_courses, fee_per_course)
+    scholarship = calculate_scholarship(total_fee)
+    final_fee = total_fee - scholarship
+    print(student_name, number_of_courses, fee_per_course,
+          total_fee, scholarship, final_fee)
+
+
+display_fee_voucher("Ali", 4, 15000)
+display_fee_voucher("Sara", 3, 18000)
+display_fee_voucher("Omar", 2, 12000)
